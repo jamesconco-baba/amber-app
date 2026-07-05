@@ -2,6 +2,7 @@ import { useState } from "react";
 import { View, Pressable, Alert } from "react-native";
 import { useRouter } from "expo-router";
 import { useStore } from "../src/store/useStore";
+import { syncReminders } from "../src/lib/notifications";
 import { Screen, H1, H2, Body, Muted, Card, Button, Field, Input, Pill, Divider, Empty } from "../src/components/ui";
 import { colors as c, font } from "../src/lib/theme";
 import { formatDate } from "../src/lib/media";
@@ -40,6 +41,7 @@ export default function Messenger() {
         milestone: trigger === "milestone" ? milestone.trim() : undefined,
         status: "scheduled",
       });
+      syncReminders(useStore.getState().data.messages);
       setTitle(""); setNote(""); setReleaseDate(""); setMilestone("");
     } catch (e) {
       Alert.alert("Couldn't schedule", e?.message || "Please try again.");
@@ -96,7 +98,7 @@ export default function Messenger() {
               <Card key={m.id}>
                 <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
                   <Body style={{ fontFamily: font.semi, flex: 1 }}>{m.title}</Body>
-                  <Pressable onPress={() => removeMessage(m.id)}><Muted style={{ color: c.clay }}>Remove</Muted></Pressable>
+                  <Pressable onPress={async () => { await removeMessage(m.id); syncReminders(useStore.getState().data.messages); }}><Muted style={{ color: c.clay }}>Remove</Muted></Pressable>
                 </View>
                 <Muted style={{ marginTop: 3 }}>
                   {to ? `For ${to.name} · ` : ""}

@@ -22,6 +22,7 @@
     "expo-image-picker": "~17.0.2",
     "expo-linear-gradient": "~15.0.2",
     "expo-linking": "~8.0.2",
+    "expo-notifications": "~0.30.0",
     "expo-router": "~6.0.0",
     "expo-secure-store": "~15.0.2",
     "expo-splash-screen": "~31.0.2",

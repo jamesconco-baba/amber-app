@@ -45,6 +45,16 @@ export default function Settings() {
         <Button title="Save changes" onPress={save} loading={busy} />
       </Card>
 
+      <Pressable onPress={() => router.push("/reminders")} style={{ marginBottom: 16 }}>
+        <Card style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+          <View>
+            <H2 style={{ fontSize: 16 }}>Reminders</H2>
+            <Muted style={{ marginTop: 2 }}>Gentle nudges to keep preserving.</Muted>
+          </View>
+          <Muted style={{ color: "#A9573F" }}>→</Muted>
+        </Card>
+      </Pressable>
+
       <Pressable onPress={() => router.push("/legacy-plan")} style={{ marginBottom: 16 }}>
         <Card style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
           <View>

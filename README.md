@@ -29,6 +29,10 @@ Supabase Edge Function — the same architecture as Tend.
   your story belongs to (`family_members`).
 - **Messenger** — schedule a message for a date, a milestone, or now.
 - **Legacy plan** — name executors and record how your messages are released (`executors`).
+- **Reminders** — opt-in local notifications that nudge you to keep preserving, with
+  frequency (daily / every few days / weekly / monthly) and time-of-day options, plus a
+  one-off reminder on the day a scheduled message is due. Fully on-device — no push server or
+  tokens. Preferences are stored locally via AsyncStorage.
 - **Prompts** — guided sparks that open the add-memory screen around a question.
 - **You** — profile, photo, and account.
 
@@ -54,6 +58,13 @@ Supabase Edge Function — the same architecture as Tend.
 - **Auto-transcription** of voice notes — no direct React Native equivalent to the browser
   speech API; add a provider (e.g. Whisper) later.
 - **Voice narration / read-aloud** of text — removed from this build by request.
+- **Remote push notifications** (alerting a *recipient* when a message releases) — needs a
+  push token per user plus a server-side scheduler. Local reminders (below) are built in; this
+  server-driven piece is not.
+
+> Local reminders require a dev build or the installed dev client — scheduled notifications
+> don't fire in a bare Expo Go session on newer SDKs. If `npm install` picks a mismatched
+> version, run `npx expo install expo-notifications` to pin the right one for your SDK.
 
 ## Other notes
 - Dates use text fields (YYYY-MM-DD); a native picker can be added with

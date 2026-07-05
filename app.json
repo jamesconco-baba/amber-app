@@ -13,7 +13,9 @@
       "resizeMode": "contain",
       "backgroundColor": "#F4EFE6"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.amber.app",
@@ -30,20 +32,33 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#BE873B"
       },
-      "permissions": ["RECORD_AUDIO"]
+      "permissions": [
+        "RECORD_AUDIO"
+      ]
     },
-    "web": { "bundler": "metro", "favicon": "./assets/favicon.png" },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    },
     "plugins": [
       "expo-router",
       "expo-secure-store",
       "expo-font",
       "expo-audio",
-      "expo-image-picker"
+      "expo-image-picker",
+      [
+        "expo-notifications",
+        {
+          "color": "#BE873B"
+        }
+      ]
     ],
     "extra": {
       "supabaseUrl": "https://YOUR_PROJECT_REF.supabase.co",
       "supabaseAnonKey": "YOUR_SUPABASE_ANON_KEY",
-      "eas": { "projectId": "REPLACE_WITH_YOUR_EAS_PROJECT_ID" }
+      "eas": {
+        "projectId": "REPLACE_WITH_YOUR_EAS_PROJECT_ID"
+      }
     }
   }
 }
